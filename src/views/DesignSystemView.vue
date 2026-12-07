@@ -6,12 +6,12 @@
     <!-- ALERTS -->
     <ComponentEditor>
         <template #html>
-            <v-alert :type="alertType ? alertType : 'info'" :title="alertType + ' Alert Title'"
+            <v-alert :type="alertType" :title="alertTitle"
                 :text="alertDescription"></v-alert>
         </template>
         <template #sidebarOptions>
             <v-radio-group v-model="alertType">
-                <v-radio v-for="item in alertTypeOptions" :key="item" :value="item.toLowerCase()"
+                <v-radio v-for="item in alertTypeOptions" :key="item" :value="item"
                     :label="item"></v-radio>
             </v-radio-group>
         </template>
@@ -32,19 +32,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import ComponentEditor from '../components/ComponentEditor.vue';
 import { useThemePreference } from 'vuetify-design-system'
 
 const { label, mode } = useThemePreference()
 
 // ALERTS
-const alertType = ref('info');
+type AlertType = 'info' | 'warning' | 'success' | 'error'
+
+const alertType = ref<AlertType>('info');
 const alertDescription = ref("Info alerts are used to bring important messages, such as instructions or definitions, to the user's attention.")
-const alertTypeOptions = ['info', 'warning', 'success', 'error']
+const alertTypeOptions: AlertType[] = ['info', 'warning', 'success', 'error']
+const alertTitle = computed(() => `${alertType.value[0]!.toUpperCase()}${alertType.value.slice(1)} alert title`)
 
 watch(alertType, (newType) => {
-    switch (newType.toLowerCase()) {
+    switch (newType) {
         case 'info':
             alertDescription.value = "Info alerts are used to bring important messages, such as instructions or definitions, to the user's attention."
             break;
@@ -55,7 +58,7 @@ watch(alertType, (newType) => {
             alertDescription.value = "Success alerts are used to display validation information to the user."
             break;
         case 'error':
-            alertDescription.value = "Error alerts are used to infor the user of unsuccessful or unsupported behavior in the application."
+            alertDescription.value = "Error alerts are used to inform the user of unsuccessful or unsupported behavior in the application."
             break;
         default:
             break;

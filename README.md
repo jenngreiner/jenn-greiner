@@ -69,7 +69,4 @@ reload here too.
 
 ## Known issues
 
-- `npm run build` currently stops at the type check because of some existing type errors
-  (unused loop variables, missing `vuetify/styles` types, a loosely typed alert prop).
-  `npm run dev` isn't affected. Until they're fixed, `npx vite build` builds without the check.
 - Below about 1000px wide, the nav links crowd the app bar.

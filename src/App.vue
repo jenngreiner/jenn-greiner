@@ -12,7 +12,7 @@
 
       <v-spacer></v-spacer>
 
-      <RouterLink v-for="(item, i) in navItems" :to="item.target">
+      <RouterLink v-for="item in navItems" :key="item.target" :to="item.target">
         <div class="d-flex align-center mx-3 ga-1">
           <v-icon :icon="item.icon"></v-icon>
           <div>{{ item.title }}</div>
@@ -27,9 +27,8 @@
     <!-- Left Navigation Drawer -->
     <v-navigation-drawer v-model="drawer" app permanent width="220">
       <v-list nav density="compact">
-        <RouterLink v-for="(item, i) in navItems" :to="item.target"></RouterLink>
-        <v-list-item v-for="(item, i) in navItems" :key="i" :title="item.title" :prepend-icon="item.icon">
-        </v-list-item>
+        <v-list-item v-for="item in navItems" :key="item.target" :to="item.target" :title="item.title"
+          :prepend-icon="item.icon"></v-list-item>
       </v-list>
     </v-navigation-drawer>
 
