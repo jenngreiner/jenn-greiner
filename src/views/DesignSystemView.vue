@@ -1,8 +1,10 @@
 <template>
-    <p class="text-body-2 text-medium-emphasis ma-4">
-        Showing <strong>{{ label }}</strong> in {{ mode }} mode. Change the theme from the app bar;
-        the whole site uses it.
-    </p>
+    <SiteThemeColors />
+
+    <v-divider class="mx-4 my-8"></v-divider>
+
+    <h2 class="text-h4 ma-4 mb-0">Components</h2>
+
     <!-- ALERTS -->
     <ComponentEditor>
         <template #html>
@@ -34,9 +36,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import ComponentEditor from '../components/ComponentEditor.vue';
-import { useThemePreference } from 'vuetify-design-system'
-
-const { label, mode } = useThemePreference()
+import SiteThemeColors from '../components/SiteThemeColors.vue';
 
 // ALERTS
 type AlertType = 'info' | 'warning' | 'success' | 'error'
