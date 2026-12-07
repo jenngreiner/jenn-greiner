@@ -54,6 +54,9 @@ reload here too.
 | `npm run build` | Type-check with `vue-tsc`, then build to `dist/` |
 | `npm run preview` | Serve the `dist/` build locally |
 
+Pages have real URLs (`/playground`, `/projects`, ...), so when you deploy `dist/`, set the host
+to serve `index.html` for any path it doesn't find (the usual single-page-app fallback).
+
 ## How the design system is wired in
 
 - `src/main.ts` installs the library with `app.use(createDesignSystem())`, which sets up
@@ -66,7 +69,3 @@ reload here too.
     overrides Vuetify's SASS variables (font, corner radius, button text).
   - `server.fs.allow` includes `../vuetify-design-system` so the dev server can serve the
     library's font files.
-
-## Known issues
-
-- Below about 1000px wide, the nav links crowd the app bar.

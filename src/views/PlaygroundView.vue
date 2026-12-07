@@ -6,7 +6,8 @@
 
     <div id="preview-container" class="ma-4">
         <v-btn color="primary">Primary</v-btn>
-        <v-card color="primary">Card</v-card>
+        <v-card color="primary" class="mt-3" max-width="320" title="Card"
+            text="A v-card in the primary color, using the 16px card radius."></v-card>
 
         <p class="text-body-2 mt-4">
             Text contrast: <strong>{{ contrast.passing }} of {{ contrast.total }}</strong> color pairs pass

@@ -1,5 +1,7 @@
 <template>
-    <DsProjectCard title="Hunt Duck" description="VR game" max-width="45%"></DsProjectCard>
+    <div class="ma-4">
+        <DsProjectCard title="Hunt Duck" description="VR game" max-width="45%"></DsProjectCard>
+    </div>
 </template>
 <script setup lang="ts">
 import { DsProjectCard } from "vuetify-design-system"
