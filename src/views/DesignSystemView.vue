@@ -1,9 +1,45 @@
 <template>
-    <SiteThemeColors />
+    <header class="ma-4">
+        <h1 class="text-h3">Design system</h1>
+        <p class="text-body-1 text-medium-emphasis mt-2 intro">
+            Every piece this site is built from: the values the design system sets, and the Vuetify
+            defaults it keeps. Values are read from the live theme and measured from rendered components,
+            so they always match what you see.
+        </p>
+        <nav aria-label="On this page" class="d-flex flex-wrap ga-2 mt-4">
+            <v-chip v-for="s in sections" :key="s.id" :to="{ hash: `#${s.id}` }" variant="tonal" size="small"
+                :prepend-icon="s.icon">{{ s.title }}</v-chip>
+        </nav>
+    </header>
+
+    <div id="colors" class="anchor">
+        <SiteThemeColors />
+    </div>
+    <ColorTokenTable class="mt-8" />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <TypographyTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <SpacingTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <ShapeTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <ElevationTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <OpacityTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <BreakpointTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <IconTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <MotionTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <ThemeVariableTokens />
+    <v-divider class="mx-4 my-8"></v-divider>
+    <SourceTokens />
 
     <v-divider class="mx-4 my-8"></v-divider>
 
-    <h2 class="text-h4 ma-4 mb-0">Components</h2>
+    <h2 id="components" class="text-h4 ma-4 mb-0 anchor">Components</h2>
 
     <!-- ALERTS -->
     <ComponentEditor>
@@ -37,6 +73,33 @@
 import { computed, ref, watch } from 'vue';
 import ComponentEditor from '../components/ComponentEditor.vue';
 import SiteThemeColors from '../components/SiteThemeColors.vue';
+import BreakpointTokens from '../components/tokens/BreakpointTokens.vue';
+import ColorTokenTable from '../components/tokens/ColorTokenTable.vue';
+import ElevationTokens from '../components/tokens/ElevationTokens.vue';
+import IconTokens from '../components/tokens/IconTokens.vue';
+import MotionTokens from '../components/tokens/MotionTokens.vue';
+import OpacityTokens from '../components/tokens/OpacityTokens.vue';
+import ShapeTokens from '../components/tokens/ShapeTokens.vue';
+import SourceTokens from '../components/tokens/SourceTokens.vue';
+import SpacingTokens from '../components/tokens/SpacingTokens.vue';
+import ThemeVariableTokens from '../components/tokens/ThemeVariableTokens.vue';
+import TypographyTokens from '../components/tokens/TypographyTokens.vue';
+
+// Contents for the chips at the top of the page.
+const sections = [
+    { id: 'colors', title: 'Colors', icon: 'mdi-palette-outline' },
+    { id: 'typography', title: 'Typography', icon: 'mdi-format-font' },
+    { id: 'spacing', title: 'Spacing', icon: 'mdi-arrow-expand-horizontal' },
+    { id: 'shape', title: 'Shape', icon: 'mdi-shape-outline' },
+    { id: 'elevation', title: 'Elevation', icon: 'mdi-layers-outline' },
+    { id: 'opacity', title: 'States', icon: 'mdi-circle-opacity' },
+    { id: 'breakpoints', title: 'Breakpoints', icon: 'mdi-monitor-cellphone' },
+    { id: 'icons', title: 'Icons', icon: 'mdi-emoticon-outline' },
+    { id: 'motion', title: 'Motion', icon: 'mdi-motion-play-outline' },
+    { id: 'theme-variables', title: 'Variables', icon: 'mdi-variable' },
+    { id: 'sources', title: 'Overrides', icon: 'mdi-source-branch' },
+    { id: 'components', title: 'Components', icon: 'mdi-puzzle-outline' },
+]
 
 // ALERTS
 type AlertType = 'info' | 'warning' | 'success' | 'error'
@@ -70,3 +133,13 @@ const buttonColor = ref('primary');
 const buttonColorOptions = ['primary', 'accent', 'dark', 'light']
 
 </script>
+
+<style scoped>
+.intro {
+    max-width: 720px;
+}
+
+.anchor {
+    scroll-margin-top: 80px;
+}
+</style>
