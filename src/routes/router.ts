@@ -1,18 +1,33 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import HomeView from '../views/HomeView.vue'
-import ContactView from '../views/ContactView.vue'
+import CreditsView from '../views/CreditsView.vue'
 import DesignSystemView from '../views/DesignSystemView.vue'
+import OptionsView from '../views/OptionsView.vue'
 import PlaygroundView from '../views/PlaygroundView.vue'
 import ProjectsView from '../views/ProjectsView.vue'
+import TitleView from '../views/TitleView.vue'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** The title screen: no page header. */
+    title?: boolean
+    /** Shown in the page header and the browser tab. */
+    label?: string
+  }
+}
 
 const routes = [
-  { path: '/', component: HomeView },
-  { path: '/system', component: DesignSystemView },
-  { path: '/playground', component: PlaygroundView },
-  { path: '/projects', component: ProjectsView },
-  { path: '/contact', component: ContactView },
-  // Unknown URLs go to the home page.
+  { path: '/', component: TitleView, meta: { title: true } },
+  { path: '/projects', component: ProjectsView, meta: { label: 'Projects' } },
+  { path: '/field-guide', component: DesignSystemView, meta: { label: 'Field Guide' } },
+  { path: '/lab', component: PlaygroundView, meta: { label: 'Lab' } },
+  { path: '/options', component: OptionsView, meta: { label: 'Options' } },
+  { path: '/credits', component: CreditsView, meta: { label: 'Credits' } },
+  // Old URLs, so earlier links still work.
+  { path: '/system', redirect: '/field-guide' },
+  { path: '/playground', redirect: '/lab' },
+  { path: '/contact', redirect: '/credits' },
+  // Unknown URLs go to the title screen.
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 
@@ -28,6 +43,10 @@ const router = createRouter({
     }
     return { top: 0 }
   },
+})
+
+router.afterEach(to => {
+  document.title = to.meta.label ? `${to.meta.label} · Jenn Greiner` : 'Jenn Greiner'
 })
 
 export default router

@@ -1,6 +1,6 @@
 <template>
     <header class="ma-4">
-        <h1 class="text-h3">Design system</h1>
+        <h1 class="text-h3" tabindex="-1">Field Guide</h1>
         <p class="text-body-1 text-medium-emphasis mt-2 intro">
             Every piece this site is built from: the values the design system sets, and the Vuetify
             defaults it keeps. Values are read from the live theme and measured from rendered components,

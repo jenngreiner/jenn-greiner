@@ -9,6 +9,12 @@ export default defineConfig({
     // its own node_modules; make it use this app's single copy of vue and vuetify.
     dedupe: ['vue', 'vuetify'],
   },
+  optimizeDeps: {
+    // The design system ships .vue and .ts source; let the Vue plugin compile it
+    // instead of pre-bundling it, so a new version (or a local checkout) is
+    // picked up without a stale cache.
+    exclude: ['vuetify-design-system'],
+  },
   plugins: [
     vue(),
     vuetify({
