@@ -2,42 +2,35 @@
 
 My portfolio site, built with Vue 3, Vuetify 3, TypeScript and Vite. It's also the
 showcase for my [vuetify-design-system](https://github.com/jenngreiner/vuetify-design-system)
-library: the theme switcher in the app bar changes the theme family and light/dark mode for
-the whole site, and the Playground shows every theme color with its WCAG contrast rating.
+library ([on npm](https://www.npmjs.com/package/vuetify-design-system)): the theme switcher in
+the app bar changes the theme family and light/dark mode for the whole site.
+
+Live at **<https://jenngreiner.github.io/jenn-greiner/>**.
 
 ## Pages
 
 - **Home**
-- **Design System**: live editors for Vuetify alerts and buttons
-- **Playground**: primary/accent variations, surfaces and status colors for the current theme,
-  each with a contrast badge
+- **Design System**: every token the site is built from (colors with contrast, type, spacing,
+  shape, elevation, states, breakpoints, icons, motion, theme variables, overrides), measured
+  from the live page, plus live editors for alerts and buttons
+- **Playground**: a theme builder that makes a light and dark theme from one color, with
+  contrast checks and copy-paste code
 - **Projects** and **Contact**: built with the library's `DsProjectCard`
 
 ## Setup
 
 You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (Vite 7's minimum) and npm.
 
-The design system isn't published to npm yet. This app installs it from a folder next to
-this one (`"vuetify-design-system": "file:../vuetify-design-system"` in `package.json`), so
-clone both repos into the same parent folder:
-
 ```bash
-git clone https://github.com/jenngreiner/vuetify-design-system.git
 git clone https://github.com/jenngreiner/jenn-greiner.git
-```
-
-```
-your-folder/
-├── jenn-greiner/
-└── vuetify-design-system/
-```
-
-Install the design system's dependencies first, then this app's:
-
-```bash
-cd vuetify-design-system && npm install && cd ..
 cd jenn-greiner && npm install
 ```
+
+The design system comes from npm (`vuetify-design-system` in `package.json`).
+
+**Working on the design system at the same time:** clone it next to this repo and install it
+from the folder with `npm install ../vuetify-design-system`. Changes there then reload here
+too. Switch back with `npm install vuetify-design-system@latest` before committing.
 
 ## Run it
 
@@ -45,8 +38,7 @@ cd jenn-greiner && npm install
 npm run dev
 ```
 
-The site runs at <http://localhost:3000>. Changes you make in `../vuetify-design-system`
-reload here too.
+The site runs at <http://localhost:3000>.
 
 | Script | What it does |
 | --- | --- |
@@ -54,8 +46,13 @@ reload here too.
 | `npm run build` | Type-check with `vue-tsc`, then build to `dist/` |
 | `npm run preview` | Serve the `dist/` build locally |
 
-Pages have real URLs (`/playground`, `/projects`, ...), so when you deploy `dist/`, set the host
-to serve `index.html` for any path it doesn't find (the usual single-page-app fallback).
+## Deploy
+
+Every push to `main` deploys to GitHub Pages
+([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). The workflow builds with
+`--base /jenn-greiner/` (the site lives at `/jenn-greiner/`) and copies `index.html` to
+`404.html`, so links straight to a page like `/jenn-greiner/system` still load the app.
+In the repo's Settings → Pages, Source must be **GitHub Actions**.
 
 ## How the design system is wired in
 
@@ -63,9 +60,10 @@ to serve `index.html` for any path it doesn't find (the usual single-page-app fa
   Vuetify with the library's themes and defaults, registers the `Ds*` components, and restores
   the saved theme choice. It also imports `vuetify-design-system/styles/fonts.css` (Figtree).
 - `vite.config.ts`:
-  - `resolve.dedupe: ['vue', 'vuetify']` makes sure the app and the linked library share one
-    copy of each. Without it you get two Vuetify instances and broken theming.
+  - `resolve.dedupe: ['vue', 'vuetify']` makes sure the app and the library share one copy of
+    each, which matters when the library is installed from a local folder with its own
+    `node_modules`. Without it you get two Vuetify instances and broken theming.
   - `vuetify({ styles: { configFile } })` points at the library's `styles/settings.scss`, which
     overrides Vuetify's SASS variables (font, corner radius, button text).
   - `server.fs.allow` includes `../vuetify-design-system` so the dev server can serve the
-    library's font files.
+    library's font files when it's installed from the local folder.

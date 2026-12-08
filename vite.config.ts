@@ -5,8 +5,8 @@ import vuetify from 'vite-plugin-vuetify'
 // https://vitejs.dev/config/
 export default defineConfig({
   resolve: {
-    // vuetify-design-system is linked from ../ and has its own node_modules;
-    // make it use this app's single copy of vue and vuetify.
+    // When vuetify-design-system is installed from a local ../ checkout it has
+    // its own node_modules; make it use this app's single copy of vue and vuetify.
     dedupe: ['vue', 'vuetify'],
   },
   plugins: [
@@ -21,8 +21,8 @@ export default defineConfig({
   server: {
     port: 3000, // Change this to your desired port number
     fs: {
-      // Let the dev server serve static files (e.g. font files) from the
-      // linked ../vuetify-design-system checkout, not just this app.
+      // Let the dev server serve static files (e.g. font files) from a local
+      // ../vuetify-design-system checkout too, when working on both at once.
       allow: [searchForWorkspaceRoot(process.cwd()), '../vuetify-design-system'],
     },
   },
