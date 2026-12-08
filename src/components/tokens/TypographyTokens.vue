@@ -5,7 +5,7 @@
             the rendered text.
         </template>
         <template #source>
-            Font: <code>$body-font-family</code> in <code>styles/settings.scss</code> (self-hosted Figtree from
+            Font: <code>font.family.body</code> → <code>$body-font-family</code> (self-hosted Figtree from
             <code>styles/fonts.css</code>). Scale: Vuetify's <code>$typography</code> map, used through
             <code>text-*</code> classes.
         </template>

@@ -6,7 +6,10 @@
             <code>n</code> (<code>mt-n4</code>), and <code>ma-auto</code> centers.
         </template>
         <template #source>
-            Vuetify's <code>$spacer</code> (4px) × steps 0–16. Not overridden.
+            Token <code>space.1</code> (4px) sets Vuetify's <code>$spacer</code>; steps 0–16 are
+            <code>space.0</code>–<code>space.16</code>, and the semantic <code>space.inset.*</code> and
+            <code>space.stack.*</code> tokens pick from them. Same 4px as Vuetify's default, now set by the
+            system. <a href="#architecture">Trace it</a>.
         </template>
 
         <div ref="root" class="d-flex flex-column ga-1">

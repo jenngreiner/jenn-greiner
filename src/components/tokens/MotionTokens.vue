@@ -5,8 +5,11 @@
             same duration. If your system asks for reduced motion, the demo jumps straight to the end.
         </template>
         <template #source>
-            Vuetify's <code>$standard-easing</code>, <code>$decelerated-easing</code> and
-            <code>$accelerated-easing</code>. The component timings are measured from rendered components.
+            Motion tokens: <code>easing.standard</code>, <code>decelerated</code> and
+            <code>accelerated</code> set Vuetify's <code>$*-easing</code> settings, and
+            <code>motion.duration.default</code> (300ms) and <code>move</code> (500ms) set its transition
+            durations. Same values as Vuetify's defaults. The component timings are measured from rendered
+            components.
         </template>
 
         <h3 class="text-h6 mb-3">Easing</h3>

@@ -2,9 +2,9 @@
     <header class="ma-4">
         <h1 class="text-h3" tabindex="-1">Field Guide</h1>
         <p class="text-body-1 text-medium-emphasis mt-2 intro">
-            Every piece this site is built from: the values the design system sets, and the Vuetify
-            defaults it keeps. Values are read from the live theme and measured from rendered components,
-            so they always match what you see.
+            Every piece this site is built from: how the design tokens are layered, the values the design
+            system sets, and the Vuetify defaults it keeps. Values are read from the live theme and measured
+            from rendered components, so they always match what you see.
         </p>
         <nav aria-label="On this page" class="d-flex flex-wrap ga-2 mt-4">
             <v-chip v-for="s in sections" :key="s.id" :to="{ hash: `#${s.id}` }" variant="tonal" size="small"
@@ -12,6 +12,8 @@
         </nav>
     </header>
 
+    <ArchitectureSection />
+    <v-divider class="mx-4 my-8"></v-divider>
     <div id="colors" class="anchor">
         <SiteThemeColors />
     </div>
@@ -72,6 +74,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import ComponentEditor from '../components/ComponentEditor.vue';
+import ArchitectureSection from '../components/tokens/ArchitectureSection.vue';
 import SiteThemeColors from '../components/SiteThemeColors.vue';
 import BreakpointTokens from '../components/tokens/BreakpointTokens.vue';
 import ColorTokenTable from '../components/tokens/ColorTokenTable.vue';
@@ -87,6 +90,7 @@ import TypographyTokens from '../components/tokens/TypographyTokens.vue';
 
 // Contents for the chips at the top of the page.
 const sections = [
+    { id: 'architecture', title: 'Architecture', icon: 'mdi-family-tree' },
     { id: 'colors', title: 'Colors', icon: 'mdi-palette-outline' },
     { id: 'typography', title: 'Typography', icon: 'mdi-format-font' },
     { id: 'spacing', title: 'Spacing', icon: 'mdi-arrow-expand-horizontal' },

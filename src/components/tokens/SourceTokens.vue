@@ -2,21 +2,23 @@
     <TokenSection id="sources" title="What the design system changes">
         <template #intro>
             Everything above is Vuetify unless it's listed here. These are the only places the design
-            system steps in, so it stays easy to upgrade.
+            system steps in, so it stays easy to upgrade. The first two files are generated from the tokens
+            by <code>npm run tokens</code>, and each line names the token it came from.
         </template>
 
         <div class="d-flex flex-wrap ga-4">
-            <v-card border flat class="card" title="SASS settings" subtitle="styles/settings.scss">
+            <v-card border flat class="card" title="SASS settings" subtitle="styles/settings.scss · generated">
                 <v-card-text>
                     <p class="mb-3">Compiled into Vuetify's component styles. Shared by every theme.</p>
                     <div v-for="s in sassSettings" :key="s.name" class="mb-2">
                         <code>${{ s.name }}</code>
                         <div class="text-body-2 text-medium-emphasis">{{ s.value }}</div>
+                        <div class="text-caption text-medium-emphasis">from <code>{{ s.from }}</code></div>
                     </div>
                 </v-card-text>
             </v-card>
 
-            <v-card border flat class="card" title="Component defaults" subtitle="plugins/options.ts">
+            <v-card border flat class="card" title="Component defaults" subtitle="plugins/defaults.ts · generated">
                 <v-card-text>
                     <p class="mb-3">Props every instance gets unless it sets its own.</p>
                     <div v-for="[component, props] in defaults" :key="component" class="mb-2">
@@ -57,10 +59,11 @@ import {
 import settingsScss from 'vuetify-design-system/styles/settings.scss?raw'
 import TokenSection from './TokenSection.vue'
 
-// Pull "$name: value" pairs out of the settings file so this list can't drift from it.
-const sassSettings = [...settingsScss.matchAll(/^\s*\$([\w-]+):\s*(.+?),?\s*$/gm)].map(m => ({
-    name: m[1]!,
-    value: m[2]!.replace(/,$/, ''),
+// Pull "// token chain" + "$name: value" pairs out of the settings file so this list can't drift from it.
+const sassSettings = [...settingsScss.matchAll(/^\s*\/\/ (.+)\n\s*\$([\w-]+):\s*(.+?),?\s*$/gm)].map(m => ({
+    from: m[1]!,
+    name: m[2]!,
+    value: m[3]!.replace(/,$/, ''),
 }))
 
 const defaults = Object.entries(designSystemOptions.defaults ?? {}) as [string, Record<string, unknown>][]
