@@ -3,7 +3,7 @@
         <h1 class="text-h3" tabindex="-1">Field Guide</h1>
         <p class="text-body-1 text-medium-emphasis mt-2 intro">
             Every piece this site is built from: how the design tokens are layered, the values the design
-            system sets, and the Vuetify defaults it keeps. Values are read from the live theme and measured
+            system sets, and the framework defaults it keeps. Values are read from the live theme and measured
             from rendered components, so they always match what you see.
         </p>
         <nav aria-label="On this page" class="d-flex flex-wrap ga-2 mt-4">

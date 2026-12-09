@@ -5,7 +5,7 @@
             (<code>icon="mdi-palette"</code>). Icon size follows the named size scale below.
         </template>
         <template #source>
-            <code>@mdi/font</code> with Vuetify's default <code>mdi</code> icon set. Sizes are Vuetify's
+            <code>@mdi/font</code>, the open-source Material Design Icons set. Sizes are the framework's
             defaults, measured here.
         </template>
 

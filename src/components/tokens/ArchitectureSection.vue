@@ -7,8 +7,9 @@
         </template>
         <template #source>
             W3C Design Tokens (DTCG) JSON in <code>tokens/</code>, resolved by <code>theme/resolve.ts</code>.
-            The layer rules are checked by tests, and <code>npm run tokens</code> generates the Vuetify
-            settings, component defaults and <code>--ds-*</code> CSS variables from them.
+            The layer rules are checked by tests. Because the source is plain data, it can feed any platform:
+            here <code>npm run tokens</code> generates style settings, component defaults and
+            <code>--ds-*</code> CSS variables from it.
         </template>
 
         <!-- Diagram: the three layers, in the order values flow. -->
@@ -44,7 +45,7 @@
         <!-- Tracer -->
         <h3 id="tracer" class="text-h6 mt-8 mb-1 anchor">Trace a token</h3>
         <p class="text-body-2 text-medium-emphasis mb-4 intro">
-            Pick a token to follow it down to its value and see where it ends up in Vuetify. Then switch the
+            Pick a token to follow it down to its value and see where it ends up in the platform output. Then switch the
             theme: only the link from meaning to raw value changes.
         </p>
 
@@ -253,14 +254,14 @@ const summary = computed(() =>
     `${chain.value.map(t => t.path).join(', points at ')}, which is ${format(chain.value[chain.value.length - 1]!.value)}.`,
 )
 
-// Where the chain ends up: Vuetify settings, defaults, the rounded scale and the CSS variable.
+// Where the chain ends up: style settings, component defaults, the radius scale and the CSS variable.
 const outputs = computed(() => {
     const out: { code: string; label: string }[] = []
     for (const step of chain.value) {
         const o = tokenOutput(step)
-        if (o.sass) out.push({ code: `$${o.sass}`, label: `Vuetify SASS setting, from ${step.path} (styles/settings.scss)` })
-        if (o.default) out.push({ code: `${o.default.component} ${o.default.prop}`, label: `Vuetify component default, from ${step.path} (plugins/defaults.ts)` })
-        if (o.rounded) out.push({ code: o.rounded === 'default' ? 'rounded' : `rounded-${o.rounded}`, label: `Step of Vuetify's rounded scale, from ${step.path}` })
+        if (o.sass) out.push({ code: `$${o.sass}`, label: `Style setting, from ${step.path} (styles/settings.scss)` })
+        if (o.default) out.push({ code: `${o.default.component} ${o.default.prop}`, label: `Component default, from ${step.path} (plugins/defaults.ts)` })
+        if (o.rounded) out.push({ code: o.rounded === 'default' ? 'rounded' : `rounded-${o.rounded}`, label: `Step of the radius scale, from ${step.path}` })
     }
     const line = cssLines.get(tokenCssVar(chain.value[0]!.path))
     if (line) out.push({ code: line, label: 'CSS variable (styles/tokens.css)' })

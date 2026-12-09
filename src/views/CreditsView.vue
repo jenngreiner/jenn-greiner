@@ -5,13 +5,13 @@
 
         <div class="d-flex flex-wrap ga-4">
             <v-card border flat class="card" title="Made by Jenn Greiner"
-                text="Designed and built with Vue 3, Vuetify 3 and my own design system library."></v-card>
+                text="Designed and built on my own design system: layered tokens, themes and components."></v-card>
 
             <v-card border flat class="card" title="Find me">
                 <v-list density="compact" nav>
                     <v-list-item prepend-icon="mdi-github" title="GitHub" subtitle="github.com/jenngreiner"
                         href="https://github.com/jenngreiner" target="_blank" rel="noopener"></v-list-item>
-                    <v-list-item prepend-icon="mdi-npm" title="vuetify-design-system" subtitle="on npm"
+                    <v-list-item prepend-icon="mdi-npm" title="Design system library" subtitle="on npm"
                         href="https://www.npmjs.com/package/vuetify-design-system" target="_blank"
                         rel="noopener"></v-list-item>
                 </v-list>

@@ -6,7 +6,7 @@
             saving shadows for menus, dialogs and snackbars.
         </template>
         <template #source>
-            Vuetify's <code>elevation-*</code> classes and <code>elevation</code> prop. The system names
+            The framework's <code>elevation-*</code> classes and <code>elevation</code> prop. The system names
             four levels as semantic tokens: <code>elevation.flat</code> (0), <code>raised</code> (2),
             <code>overlay</code> (8) and <code>modal</code> (24); the app bar uses
             <code>elevation.flat</code> through <code>appBar.elevation</code>.

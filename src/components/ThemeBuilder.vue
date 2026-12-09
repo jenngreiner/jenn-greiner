@@ -133,7 +133,7 @@
         <!-- Export -->
         <v-card border variant="flat" class="mt-4">
             <v-card-item title="Use this theme"
-                subtitle="Paste it into themeFamilies in vuetify-design-system/theme/tokens.ts. makeTheme() builds the rest, and it shows up in the theme switcher.">
+                subtitle="Add it to the design system as a new theme family. The rest of the theme is derived from it, and it shows up in the theme switcher.">
                 <template #append>
                     <v-btn :prepend-icon="copied ? 'mdi-check' : 'mdi-content-copy'" variant="tonal"
                         @click="copyCode">

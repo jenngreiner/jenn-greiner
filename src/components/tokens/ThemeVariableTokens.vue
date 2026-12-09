@@ -1,13 +1,12 @@
 <template>
     <TokenSection id="theme-variables" title="Theme variables">
         <template #intro>
-            The non-color settings each theme carries. Vuetify turns every one into a CSS variable on the
+            The non-color settings each theme carries. Every one becomes a CSS variable on the
             page, so plain CSS can use them too. Values shown are for the {{ isDark ? 'dark' : 'light' }}
             theme you're viewing.
         </template>
         <template #source>
-            Vuetify's default theme variables, read live from <code>theme.current.variables</code>. Not
-            overridden.
+            The framework's default theme variables, read live from the active theme. Not overridden.
         </template>
 
         <v-table density="compact" class="border rounded-lg">

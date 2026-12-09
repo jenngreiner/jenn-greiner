@@ -1,13 +1,12 @@
 <template>
     <TokenSection id="typography" title="Typography">
         <template #intro>
-            One typeface across the site, with Vuetify's type scale on top. Every number below is read from
+            One typeface across the site, with the framework's type scale on top. Every number below is read from
             the rendered text.
         </template>
         <template #source>
-            Font: <code>font.family.body</code> → <code>$body-font-family</code> (self-hosted Figtree from
-            <code>styles/fonts.css</code>). Scale: Vuetify's <code>$typography</code> map, used through
-            <code>text-*</code> classes.
+            Font: <code>font.family.body</code> (self-hosted Figtree). Scale: the framework's type scale,
+            used through <code>text-*</code> classes.
         </template>
 
         <div ref="root">

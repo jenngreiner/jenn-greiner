@@ -6,9 +6,9 @@
         </template>
         <template #source>
             Motion tokens: <code>easing.standard</code>, <code>decelerated</code> and
-            <code>accelerated</code> set Vuetify's <code>$*-easing</code> settings, and
+            <code>accelerated</code> set the easing curves, and
             <code>motion.duration.default</code> (300ms) and <code>move</code> (500ms) set its transition
-            durations. Same values as Vuetify's defaults. The component timings are measured from rendered
+            durations. Same values as the framework's defaults. The component timings are measured from rendered
             components.
         </template>
 

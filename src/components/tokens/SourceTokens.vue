@@ -1,15 +1,15 @@
 <template>
     <TokenSection id="sources" title="What the design system changes">
         <template #intro>
-            Everything above is Vuetify unless it's listed here. These are the only places the design
+            Everything above is the framework's default unless it's listed here. These are the only places the design
             system steps in, so it stays easy to upgrade. The first two files are generated from the tokens
             by <code>npm run tokens</code>, and each line names the token it came from.
         </template>
 
         <div class="d-flex flex-wrap ga-4">
-            <v-card border flat class="card" title="SASS settings" subtitle="styles/settings.scss · generated">
+            <v-card border flat class="card" title="Style settings" subtitle="styles/settings.scss · generated">
                 <v-card-text>
-                    <p class="mb-3">Compiled into Vuetify's component styles. Shared by every theme.</p>
+                    <p class="mb-3">Compiled into the component styles at build time. Shared by every theme.</p>
                     <div v-for="s in sassSettings" :key="s.name" class="mb-2">
                         <code>${{ s.name }}</code>
                         <div class="text-body-2 text-medium-emphasis">{{ s.value }}</div>

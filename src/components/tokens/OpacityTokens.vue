@@ -6,7 +6,7 @@
             These values change between light and dark themes; you're seeing {{ isDark ? 'dark' : 'light' }}.
         </template>
         <template #source>
-            Vuetify's theme variables (<code>--v-*-opacity</code>) for the current theme. Not overridden.
+            The framework's opacity settings for the current theme. Not overridden.
         </template>
 
         <h3 class="text-h6 mb-3">Text emphasis</h3>
@@ -75,7 +75,7 @@ const opacities = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
     height: 64px;
 }
 
-/* The same overlay Vuetify draws on buttons and list items: content color at the state's opacity. */
+/* The same overlay the framework draws on buttons and list items: content color at the state's opacity. */
 .overlay {
     position: absolute;
     inset: 0;

@@ -1,12 +1,12 @@
 <template>
     <div class="title-screen d-flex flex-column justify-center pa-6 pa-sm-10">
-        <p class="kicker text-primary mb-4">Portfolio · Vue + Vuetify</p>
+        <p class="kicker text-primary mb-4">Portfolio · Design systems</p>
         <h1 class="name mb-4">
             <!-- The explicit space keeps the accessible name "Jenn Greiner", not "JennGreiner". -->
             <span class="d-block">Jenn</span>{{ ' ' }}<span class="d-block text-primary">Greiner</span>
         </h1>
         <p class="tagline text-body-1 text-medium-emphasis mb-8">
-            Design systems, theming and games, built with Vue and Vuetify.
+            Design systems, theming and games. One set of tokens, ready for any interface.
         </p>
 
         <DsGameMenu ref="menu" v-model:selected="selected" :items="menuItems" class="menu" />

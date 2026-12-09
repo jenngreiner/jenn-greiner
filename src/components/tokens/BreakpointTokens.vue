@@ -5,7 +5,7 @@
             <strong>{{ name }}</strong>. Resize it to watch the highlight move.
         </template>
         <template #source>
-            Vuetify's display thresholds, used by <code>useDisplay()</code>, grid props like
+            The framework's display thresholds, used by grid props like
             <code>md="6"</code> and classes like <code>d-md-flex</code>. Not overridden.
         </template>
 
